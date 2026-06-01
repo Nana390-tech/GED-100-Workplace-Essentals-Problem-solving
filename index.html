@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problem Solving | B1 Reading Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9F9;
+  --crim:#B91C1C;
+  --crim-mid:#DC2626;
+  --crim-pale:#FEE2E2;
+  --teal:#0D9488;
+  --teal-pale:#CCFBF1;
+  --green:#15803D;
+  --green-pale:#DCFCE7;
+  --coral:#DC2626;
+  --coral-pale:#FEE2E2;
+  --text:#1C1C2E;
+  --muted:#6B7280;
+  --white:#fff;
+  --radius:16px;
+  --shadow:0 4px 24px rgba(185,28,28,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+ 
+/* HEADER */
+.app-header{
+  background:linear-gradient(135deg,var(--crim) 0%,var(--crim-mid) 100%);
+  color:#fff;padding:14px 28px;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:nowrap;gap:10px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 4px 20px rgba(0,0,0,.22);min-height:80px;
+}
+.hdr-course{font-size:.7rem;opacity:.75;font-weight:700;letter-spacing:.7px;text-transform:uppercase;margin-bottom:3px}
+.hdr-title{font-size:1.3rem;font-weight:900;letter-spacing:-.3px}
+.score-pill{
+  background:rgba(255,255,255,.2);border-radius:50px;
+  padding:8px 18px;display:flex;align-items:center;gap:8px;
+  font-weight:900;font-size:1rem;backdrop-filter:blur(8px);flex-shrink:0;
+}
+.score-pill span{font-size:.78rem;opacity:.7;font-weight:600}
+ 
+/* NAV */
+.nav-strip{
+  background:#fff;border-bottom:2px solid var(--crim-pale);
+  padding:6px 12px;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;
+  position:sticky;top:80px;z-index:99;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  -webkit-overflow-scrolling:touch;
+}
+.nav-strip::-webkit-scrollbar{height:3px}
+.nav-strip::-webkit-scrollbar-thumb{background:var(--crim);border-radius:4px}
+.nav-btn{
+  padding:8px 14px;background:none;border:none;
+  border-radius:50px;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:.76rem;
+  color:var(--muted);white-space:nowrap;transition:all .2s;
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+}
+.nav-btn:hover{background:var(--crim-pale);color:var(--crim)}
+.nav-btn.active{background:var(--crim);color:#fff;font-weight:800}
+.nav-btn.done{color:var(--green)}
+.nav-btn.done:hover{background:var(--green-pale);color:var(--green)}
+.nav-btn.done.active{background:var(--green);color:#fff;font-weight:800}
+.nav-btn .ck{display:none}
+.nav-btn.done .ck{display:inline}
+ 
+/* MAIN */
+.main{max-width:860px;margin:0 auto;padding:26px 18px 110px}
+.section{display:none;animation:fadeUp .35s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+ 
+/* SECTION FOOTER */
+.section.active::after{
+  content:"Text created by Terry Prosser  ·  App designed by Nazila Motahari  ·  B1 Level  ·  GED 100 Workplace Essentials";
+  display:block;text-align:center;font-size:.72rem;color:var(--muted);
+  padding:22px 0 8px;border-top:1px solid var(--crim-pale);margin-top:32px;
+}
+ 
+/* ACT HEADER */
+.act-hdr{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.act-num{
+  width:44px;height:44px;min-width:44px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:900;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.act-title{font-size:1.3rem;font-weight:900;color:var(--crim)}
+.act-sub{font-size:.85rem;color:var(--muted);margin-top:3px}
+ 
+/* CARD */
+.card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:14px}
+ 
+/* BUTTONS */
+.btn{padding:11px 24px;border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.93rem;cursor:pointer;transition:all .2s}
+.btn-crim{background:var(--crim);color:#fff}
+.btn-crim:hover{background:var(--crim-mid);transform:translateY(-2px);box-shadow:0 6px 20px rgba(185,28,28,.3)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:#0F766E;transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+ 
+/* INFO BOX */
+.info-box{background:var(--crim-pale);border-left:4px solid var(--crim);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:18px;font-size:.87rem;font-weight:700;color:var(--crim)}
+.info-box.teal{background:var(--teal-pale);border-color:var(--teal);color:#0F5450}
+ 
+/* PROGRESS BAR */
+.prog-bar{width:100%;height:8px;background:var(--crim-pale);border-radius:10px;margin-bottom:18px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--crim),var(--crim-mid));border-radius:10px;transition:width .5s}
+ 
+/* FEEDBACK */
+.fb{padding:13px 18px;border-radius:10px;font-weight:700;font-size:.88rem;margin-top:12px;display:none}
+.fb.ok{background:var(--green-pale);color:var(--green);border-left:4px solid var(--green)}
+.fb.err{background:var(--crim-pale);color:var(--crim);border-left:4px solid var(--crim)}
+.fb.show{display:block}
+ 
+/* ACT 1: PREDICT */
+.photo-wrap{border-radius:var(--radius);overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow)}
+.s-group{margin-bottom:12px}
+.s-label{font-weight:700;color:var(--crim);margin-bottom:5px;font-size:.85rem;display:flex;align-items:center;gap:7px}
+.s-num{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center;min-width:22px}
+.s-input{width:100%;padding:11px 14px;border:2px solid var(--crim-pale);border-radius:10px;font-family:'Nunito',sans-serif;font-size:.9rem;resize:none;transition:border-color .2s;min-height:64px}
+.s-input:focus{outline:none;border-color:var(--crim)}
+.wc{text-align:right;font-size:.73rem;color:var(--muted);margin-top:3px}
+ 
+/* READ */
+.read-prog-label{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.84rem;margin-bottom:7px}
+.read-prog-track{height:10px;background:var(--crim-pale);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.read-prog-fill{height:100%;background:linear-gradient(90deg,var(--crim),var(--crim-mid));border-radius:10px;transition:width .5s;width:0%}
+.rcard{background:#fff;border-radius:var(--radius);margin-bottom:12px;box-shadow:0 2px 14px rgba(185,28,28,.07);border:2px solid var(--crim-pale);overflow:hidden;transition:all .3s}
+.rcard.rc-open{border-color:var(--crim-pale);box-shadow:0 4px 22px rgba(185,28,28,.12)}
+.rcard.rc-done{border-color:var(--green)!important}
+.rcard-accent{height:5px;width:100%}
+.rcard-head{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none;transition:background .2s}
+.rcard-head:hover{background:#FFF5F5}
+.rcard-icon{width:38px;height:38px;min-width:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.rcard-title{font-weight:900;font-size:.94rem;color:var(--text)}
+.rcard-hint{font-size:.72rem;color:var(--muted);margin-top:2px;font-weight:600}
+.rcard-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
+.rdone-badge{font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:50px;background:var(--green-pale);color:var(--green);display:none}
+.rc-done .rdone-badge{display:inline-block}
+.rcard-arrow{font-size:.88rem;color:var(--muted);transition:transform .3s}
+.rc-open .rcard-arrow{transform:rotate(180deg)}
+.rcard-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.rc-open .rcard-body{max-height:1400px;border-top:1px solid var(--crim-pale)}
+.rcard-body-inner{padding:18px 22px 6px;font-size:.93rem;line-height:1.82;color:var(--text)}
+.rcard-body-inner p{padding-bottom:12px}
+.rq{display:flex;gap:13px;align-items:flex-start;background:linear-gradient(135deg,#FFFEF8,#FEF5E0);border-radius:12px;padding:16px;margin:10px 0;border:1px solid #F0D878}
+.rq-mark{font-family:'Libre Baskerville',serif;font-size:2.4rem;color:var(--teal);line-height:1;flex-shrink:0;margin-top:-4px;opacity:.55}
+.rq-speaker{font-weight:900;color:var(--crim);font-size:.82rem;margin-bottom:4px}
+.rq-text{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.88rem;line-height:1.72;color:#4A3800}
+.rcard-footer{padding:12px 22px 16px;display:flex;align-items:center;justify-content:space-between}
+.mrb{padding:8px 18px;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer;transition:all .2s;border:2px solid var(--crim);color:var(--crim);background:#fff}
+.mrb:hover:not(.is-read){background:var(--crim);color:#fff}
+.mrb.is-read{background:var(--green);border-color:var(--green);color:#fff;cursor:default}
+ 
+/* MCQ */
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.q-card{background:#fff;border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow)}
+.q-text{font-size:1rem;font-weight:800;color:var(--crim);margin-bottom:20px;line-height:1.55}
+.opt{display:block;width:100%;text-align:left;padding:13px 18px;margin-bottom:10px;border:2px solid var(--crim-pale);border-radius:12px;background:#fff;font-family:'Nunito',sans-serif;font-size:.93rem;font-weight:600;cursor:pointer;transition:all .2s;color:var(--text);line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--crim);background:var(--crim-pale)}
+.opt.ok{border-color:var(--green);background:var(--green-pale);color:var(--green);font-weight:800}
+.opt.err{border-color:var(--coral);background:var(--coral-pale);color:var(--coral);font-weight:800}
+.opt.reveal{border-color:var(--green);background:var(--green-pale);color:var(--green);font-weight:800}
+.opt:disabled{cursor:default}
+.q-nav{display:flex;gap:10px;margin-top:18px}
+ 
+/* VOCAB MATCH */
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.vword,.vdef{
+  display:block;width:100%;padding:11px 14px;border:2px solid var(--crim-pale);
+  border-radius:9px;background:#fff;font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:.87rem;cursor:pointer;text-align:left;
+  transition:all .2s;color:var(--text);line-height:1.4;
+}
+.vword:hover:not(.matched):not(.vsel){border-color:var(--crim);background:var(--crim-pale)}
+.vdef:hover:not(.matched):not(.vsel){border-color:var(--teal);background:var(--teal-pale)}
+.vword.vsel{border-color:var(--crim-mid);background:var(--crim-pale)}
+.vdef.vsel{border-color:var(--teal);background:var(--teal-pale)}
+.vword.matched,.vdef.matched{border-color:var(--green);background:var(--green-pale);color:var(--green);cursor:default}
+ 
+/* CHARACTERS */
+.char-strip{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.char-card{background:#fff;border-radius:12px;padding:14px;box-shadow:var(--shadow);flex:1;min-width:140px;text-align:center;border-top:4px solid var(--teal)}
+.char-icon{font-size:2.2rem;margin-bottom:6px}
+.char-name{font-weight:900;color:var(--crim);font-size:1rem}
+.char-role{font-size:.78rem;color:var(--muted);margin-top:3px;font-weight:600}
+ 
+/* DIALOGUE */
+.scene-label{background:var(--crim);color:#fff;border-radius:8px;padding:6px 14px;font-size:.8rem;font-weight:800;display:inline-block;margin-bottom:14px;letter-spacing:.5px}
+.dl{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;font-size:.92rem;line-height:1.8}
+.dl-name{font-weight:900;min-width:72px;font-size:.83rem;flex-shrink:0}
+.ashley{color:#B91C1C}
+.reese{color:#0D9488}
+.cam{color:#7C3AED}
+.zara{color:#D97706}
+.dl-text{flex:1}
+.scene-marker{text-align:center;font-size:.8rem;color:var(--muted);font-weight:700;padding:8px 0;font-style:italic}
+ 
+/* INLINE GAP FILL */
+.wordbank{display:flex;flex-wrap:wrap;gap:7px;padding:14px;background:var(--crim-pale);border-radius:12px;margin-bottom:20px}
+.bchip{padding:7px 13px;background:#fff;border:2px solid var(--crim);border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .2s;color:var(--crim)}
+.bchip:hover:not(.used){background:var(--crim);color:#fff}
+.bchip.bsel{background:var(--teal);border-color:var(--teal);color:#fff}
+.bchip.used{opacity:.3;cursor:not-allowed}
+.script-para{font-size:.93rem;line-height:2.0;color:var(--text);margin-bottom:12px;padding:14px 18px;background:#fff;border-radius:10px;border:1px solid var(--crim-pale)}
+.script-spk{font-weight:900;font-size:.83rem;margin-right:5px}
+.igap{display:inline-flex;align-items:center;min-width:110px;border-bottom:3px solid var(--crim);padding:2px 8px;margin:0 3px;font-weight:800;color:var(--crim);cursor:pointer;border-radius:4px;transition:all .2s;min-height:26px;font-size:.87rem;vertical-align:middle}
+.igap:hover{background:var(--crim-pale)}
+.igap.gfilled{background:var(--crim-pale)}
+.igap.gcorrect{background:var(--green-pale);border-color:var(--green);color:var(--green)}
+.igap.gwrong{background:var(--crim-pale);border-color:var(--crim-mid);color:var(--crim-mid)}
+.gap-num{font-size:.66rem;color:var(--muted);margin-right:3px;font-weight:700}
+ 
+/* TRUE/FALSE */
+.tf-card{background:#fff;border-radius:12px;padding:18px;border:2px solid var(--crim-pale);margin-bottom:10px;transition:border-color .25s}
+.tf-card.tf-correct{border-color:var(--green);background:var(--green-pale)}
+.tf-card.tf-wrong{border-color:var(--crim);background:var(--crim-pale)}
+.tf-stmt{font-size:.93rem;font-weight:700;color:var(--text);margin-bottom:12px;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.tf-n{width:26px;height:26px;min-width:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.75rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.tf-btns{display:flex;gap:8px}
+.tf-btn{padding:8px 22px;border-radius:50px;border:2px solid;font-family:'Nunito',sans-serif;font-weight:800;font-size:.84rem;cursor:pointer;transition:all .2s}
+.tf-true{border-color:var(--green);color:var(--green);background:#fff}
+.tf-true:hover:not(:disabled){background:var(--green);color:#fff}
+.tf-false{border-color:var(--crim);color:var(--crim);background:#fff}
+.tf-false:hover:not(:disabled){background:var(--crim);color:#fff}
+.tf-btn:disabled{cursor:default}
+.tf-res{font-size:.82rem;font-weight:800;margin-top:8px;display:none}
+.tf-res.show{display:block}
+ 
+/* DISCUSS */
+.disc-card{background:#fff;border-radius:12px;padding:18px;border:2px solid var(--crim-pale);margin-bottom:11px;transition:border-color .2s}
+.disc-card.disc-done{border-color:var(--green)}
+.disc-q{font-weight:800;color:var(--crim);font-size:.93rem;margin-bottom:9px;display:flex;gap:9px;align-items:flex-start}
+.disc-n{width:26px;height:26px;min-width:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.disc-ta{width:100%;min-height:80px;padding:11px 14px;border:2px solid var(--crim-pale);border-radius:9px;font-family:'Nunito',sans-serif;font-size:.9rem;resize:vertical;transition:border-color .2s}
+.disc-ta:focus{outline:none;border-color:var(--crim)}
+.disc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:7px}
+.disc-cc{font-size:.72rem;color:var(--muted)}
+.disc-done-btn{padding:7px 15px;border:2px solid var(--green);border-radius:50px;background:#fff;color:var(--green);font-family:'Nunito',sans-serif;font-weight:700;font-size:.78rem;cursor:pointer;transition:all .2s}
+.disc-done-btn:hover{background:var(--green);color:#fff}
+.disc-done-btn.is-done{background:var(--green);color:#fff}
+ 
+/* QUOTES */
+.quote-card{border:2px solid var(--crim-pale);border-radius:14px;padding:20px;margin-bottom:12px;cursor:pointer;transition:all .25s;background:#fff}
+.quote-card:hover:not(.qlocked){border-color:var(--crim);background:var(--crim-pale)}
+.quote-card.qsel{border-color:var(--teal);background:var(--teal-pale)}
+.quote-card.qlocked.qsel{border-color:var(--green);background:var(--green-pale)}
+.q-body{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.95rem;line-height:1.75;color:var(--text);margin-bottom:8px}
+.q-attr{font-size:.8rem;font-weight:800;color:var(--muted);text-align:right}
+ 
+/* RESULT BOX */
+.result-box{background:#fff;border-radius:var(--radius);padding:28px;text-align:center;box-shadow:var(--shadow)}
+ 
+/* CERTIFICATE */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000}
+.overlay.open{display:flex;animation:fadeUp .3s ease}
+.cert{background:#fff;border-radius:24px;padding:38px 30px;max-width:480px;width:92%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.cert-icon{font-size:3.5rem;display:block;margin-bottom:10px}
+.cert-h{font-size:1.65rem;font-weight:900;color:var(--crim);margin-bottom:6px}
+.cert-s{font-size:.88rem;color:var(--muted);margin-bottom:16px}
+.cert-pts{font-size:2.7rem;font-weight:900;color:var(--teal);margin-bottom:12px}
+.cert-msg{font-size:.9rem;line-height:1.65;color:var(--text);margin-bottom:22px}
+ 
+/* SAVE BAR */
+.save-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(100,10,10,.96);backdrop-filter:blur(10px);padding:9px 20px;display:flex;align-items:center;justify-content:center;gap:10px}
+.save-btn{padding:7px 18px;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;transition:all .2s}
+.save-btn:hover{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.6)}
+.save-msg{font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.85);padding:0 8px;display:none}
+.save-msg.show{display:inline}
+ 
+/* PRINT */
+@media print{
+  body>*:not(.cert-print-wrap){display:none!important}
+  .cert-print-wrap{display:block!important;position:fixed;inset:0;background:#fff;padding:40px}
+  .cert-print-inner{max-width:560px;margin:0 auto;text-align:center;border:3px solid #B91C1C;border-radius:20px;padding:48px 40px;font-family:'Nunito',sans-serif}
+  .cert-print-logo{font-size:3.5rem;margin-bottom:12px}
+  .cert-print-course{font-size:.82rem;color:#666;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+  .cert-print-title{font-size:1.9rem;font-weight:900;color:#B91C1C;margin-bottom:6px}
+  .cert-print-sub{font-size:.88rem;color:#888;margin-bottom:22px}
+  .cert-print-score{font-size:2.8rem;font-weight:900;color:#0D9488;margin-bottom:14px}
+  .cert-print-msg{font-size:.93rem;color:#333;line-height:1.65;margin-bottom:28px}
+  .cert-print-footer{font-size:.73rem;color:#aaa;border-top:1px solid #eee;padding-top:14px}
+}
+ 
+/* CONFETTI */
+.cp{position:fixed;animation:cffall linear forwards;z-index:9999}
+@keyframes cffall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
+ 
+/* FOOTER */
+.app-footer{text-align:center;padding:18px;font-size:.73rem;color:var(--muted);border-top:1px solid var(--crim-pale);background:#fff}
+ 
+/* UTILS */
+.tc{text-align:center}.mt16{margin-top:16px}.mt20{margin-top:20px}
+@media(max-width:600px){.v-grid{grid-template-columns:1fr}.app-header{padding:14px 16px}.hdr-title{font-size:1.05rem}.main{padding:16px 13px 110px}}
+</style>
+</head>
+<body>
+ 
+<header class="app-header">
+  <div>
+    <div class="hdr-course">GED 100 · Workplace Essentials</div>
+    <div class="hdr-title">🔍 Problem Solving</div>
+  </div>
+  <div class="score-pill">⭐ <strong id="scoreDisplay">0</strong> <span>/ 370 pts</span></div>
+</header>
+ 
+<nav class="nav-strip">
+  <button class="nav-btn active" onclick="goTo(1)" id="nb1">🖼️ Predict <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(2)" id="nb2">📖 Read <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(3)" id="nb3">❓ Questions <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(4)" id="nb4">🔤 Vocab <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(5)" id="nb5">🎬 Scene 1 <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(6)" id="nb6">✏️ Gap Fill 1 <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(7)" id="nb7">✅ True/False <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(8)" id="nb8">🎙️ Reese <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(9)" id="nb9">✏️ Gap Fill 2 <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(10)" id="nb10">✅ Quiz <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(11)" id="nb11">💼 Ashley <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(12)" id="nb12">🏢 Zara <span class="ck">✔</span></button>
+  <button class="nav-btn" onclick="goTo(13)" id="nb13">💬 Discuss <span class="ck">✔</span></button>
+</nav>
+ 
+<main class="main">
+ 
+<!-- S1: PREDICT -->
+<section class="section active" id="s1">
+  <div class="act-hdr"><div class="act-num">1</div>
+    <div><div class="act-title">Look &amp; Reflect</div>
+    <div class="act-sub">Answer 5 questions about yourself and your experience with problems.</div></div>
+  </div>
+  <div class="photo-wrap">
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF5F5"/><stop offset="1" stop-color="#FFE8E8"/></linearGradient>
+        <linearGradient id="floor1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8EAF0"/><stop offset="1" stop-color="#D4D7E3"/></linearGradient>
+      </defs>
+      <!-- Room bg -->
+      <rect width="800" height="300" fill="url(#bg1)"/>
+      <!-- Floor -->
+      <rect x="0" y="230" width="800" height="70" fill="url(#floor1)"/>
+      <!-- Window -->
+      <rect x="580" y="10" width="210" height="150" rx="6" fill="#D6EAF8" opacity=".8"/>
+      <line x1="685" y1="10" x2="685" y2="160" stroke="#B8D4E8" stroke-width="3"/>
+      <line x1="580" y1="85" x2="790" y2="85" stroke="#B8D4E8" stroke-width="3"/>
+      <!-- Plant -->
+      <rect x="720" y="185" width="14" height="46" rx="4" fill="#7A5530"/>
+      <ellipse cx="727" cy="182" rx="26" ry="18" fill="#3A7D28"/>
+      <ellipse cx="710" cy="172" rx="18" ry="14" fill="#4A9232"/>
+      <ellipse cx="744" cy="170" rx="20" ry="16" fill="#3A8024"/>
+      <!-- TABLE -->
+      <ellipse cx="380" cy="236" rx="220" ry="18" fill="#A0784A"/>
+      <rect x="160" y="220" width="440" height="18" rx="4" fill="#C8A870"/>
+      <!-- Table legs -->
+      <rect x="200" y="236" width="12" height="40" rx="4" fill="#A0784A"/>
+      <rect x="570" y="236" width="12" height="40" rx="4" fill="#A0784A"/>
+      <!-- Laptop on table -->
+      <rect x="330" y="190" width="100" height="32" rx="5" fill="#94A3B8"/>
+      <rect x="335" y="194" width="90" height="22" rx="3" fill="#B91C1C" opacity=".85"/>
+      <rect x="342" y="198" width="50" height="3" rx="1" fill="#fff" opacity=".6"/>
+      <rect x="342" y="204" width="70" height="3" rx="1" fill="#fff" opacity=".4"/>
+      <rect x="342" y="210" width="40" height="3" rx="1" fill="#fff" opacity=".3"/>
+      <rect x="310" y="220" width="140" height="5" rx="2" fill="#7A8A9A"/>
+      <!-- Papers/notes on table -->
+      <rect x="200" y="206" width="60" height="16" rx="3" fill="#FFF9C4" transform="rotate(-4,230,214)"/>
+      <rect x="204" y="209" width="45" height="2" rx="1" fill="#D4C080" transform="rotate(-4,230,214)"/>
+      <rect x="204" y="213" width="38" height="2" rx="1" fill="#D4C080" transform="rotate(-4,230,214)"/>
+      <rect x="480" y="208" width="56" height="14" rx="3" fill="#E8F4FD" transform="rotate(3,508,215)"/>
+      <!-- PERSON 1: Woman standing, dark shirt, presenting (centre-left) -->
+      <!-- Body -->
+      <path d="M270 178 Q272 152 286 145 Q298 142 310 145 Q324 152 326 178 Z" fill="#1C7A3C"/>
+      <!-- Neck -->
+      <rect x="289" y="136" width="16" height="14" rx="5" fill="#D4956A"/>
+      <!-- Head -->
+      <ellipse cx="297" cy="118" rx="22" ry="25" fill="#D4956A"/>
+      <!-- Hair (dark, ponytail) -->
+      <ellipse cx="297" cy="97" rx="22" ry="16" fill="#2C1008"/>
+      <rect x="275" y="95" width="44" height="14" fill="#2C1008"/>
+      <ellipse cx="319" cy="105" rx="6" ry="18" fill="#2C1008"/>
+      <!-- Ear -->
+      <ellipse cx="275" cy="118" rx="5" ry="7" fill="#C08050"/>
+      <!-- Eye -->
+      <ellipse cx="288" cy="114" rx="4.5" ry="4" fill="#fff"/>
+      <ellipse cx="287" cy="114" rx="2.5" ry="2.5" fill="#1C1C2E"/>
+      <!-- Nose, mouth -->
+      <ellipse cx="297" cy="122" rx="3" ry="2" fill="#C08050" opacity=".5"/>
+      <path d="M289 128 Q297 132 305 128" stroke="#4A2408" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Arm pointing -->
+      <path d="M326 158 Q348 152 368 148" stroke="#1C7A3C" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <ellipse cx="368" cy="148" rx="10" ry="7" fill="#D4956A"/>
+      <!-- Finger pointing -->
+      <path d="M368 148 Q382 144 390 140" stroke="#D4956A" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Other arm down -->
+      <path d="M270 165 Q252 172 240 182" stroke="#1C7A3C" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <ellipse cx="238" cy="183" rx="10" ry="7" fill="#D4956A"/>
+ 
+      <!-- PERSON 2: Woman sitting left, blue top -->
+      <rect x="122" y="160" width="70" height="60" rx="8" fill="#3D4A5C" opacity=".4"/><!-- Chair -->
+      <path d="M126 198 Q128 175 142 168 Q154 165 166 168 Q180 175 182 198 Z" fill="#5B8DD9"/>
+      <rect x="134" y="158" width="16" height="14" rx="5" fill="#E8B88A"/>
+      <ellipse cx="142" cy="140" rx="18" ry="21" fill="#E8B88A"/>
+      <ellipse cx="142" cy="122" rx="19" ry="14" fill="#3D1E0A"/>
+      <rect x="123" y="120" width="38" height="12" fill="#3D1E0A"/>
+ 
+      <!-- PERSON 3: Man sitting, grey top, back-left -->
+      <rect x="60" y="168" width="60" height="55" rx="8" fill="#3D4A5C" opacity=".35"/>
+      <path d="M62 205 Q64 182 78 176 Q90 173 100 176 Q114 182 116 205 Z" fill="#7A8A9A"/>
+      <rect x="72" y="166" width="14" height="12" rx="5" fill="#C8956A"/>
+      <ellipse cx="79" cy="149" rx="17" ry="20" fill="#C8956A"/>
+      <ellipse cx="79" cy="132" rx="18" ry="13" fill="#2D1A08"/>
+      <rect x="61" y="130" width="36" height="12" fill="#2D1A08"/>
+ 
+      <!-- PERSON 4: Woman sitting right, red/pink top -->
+      <rect x="490" y="155" width="70" height="65" rx="8" fill="#3D4A5C" opacity=".38"/>
+      <path d="M492 200 Q494 176 508 169 Q520 166 532 169 Q546 176 548 200 Z" fill="#E85D8A"/>
+      <rect x="501" y="156" width="16" height="14" rx="5" fill="#DCA878"/>
+      <ellipse cx="509" cy="138" rx="19" ry="22" fill="#DCA878"/>
+      <!-- Wavy hair -->
+      <ellipse cx="509" cy="120" rx="20" ry="14" fill="#C87840"/>
+      <rect x="489" y="118" width="40" height="12" fill="#C87440"/>
+      <ellipse cx="488" cy="126" rx="8" ry="22" fill="#C87040"/>
+      <ellipse cx="530" cy="126" rx="8" ry="22" fill="#C87040"/>
+ 
+      <!-- PERSON 5: Man standing right, dark blue top -->
+      <rect x="598" y="155" width="70" height="72" rx="8" fill="#3D4A5C" opacity=".35"/>
+      <path d="M596 188 Q598 162 612 155 Q624 152 636 155 Q650 162 652 188 Z" fill="#1E3A6E"/>
+      <rect x="606" y="144" width="14" height="14" rx="5" fill="#C8956A"/>
+      <ellipse cx="613" cy="127" rx="17" ry="20" fill="#C8956A"/>
+      <ellipse cx="613" cy="110" rx="18" ry="13" fill="#1C1008"/>
+      <rect x="595" y="108" width="36" height="12" fill="#1C1008"/>
+ 
+      <!-- Whiteboard/screen on wall -->
+      <rect x="20" y="20" width="190" height="110" rx="8" fill="#fff" stroke="#B91C1C" stroke-width="3"/>
+      <text x="115" y="48" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11" font-weight="900" fill="#B91C1C">🔍 PROBLEM SOLVING</text>
+      <rect x="34" y="56" width="160" height="3" rx="1" fill="#EF4444" opacity=".4"/>
+      <text x="34" y="72" font-family="Nunito,sans-serif" font-size="9" font-weight="700" fill="#0D9488">1. Identify</text>
+      <text x="34" y="84" font-family="Nunito,sans-serif" font-size="9" font-weight="700" fill="#0D9488">2. Analyze</text>
+      <text x="34" y="96" font-family="Nunito,sans-serif" font-size="9" font-weight="700" fill="#0D9488">3. Brainstorm</text>
+      <text x="120" y="72" font-family="Nunito,sans-serif" font-size="9" font-weight="700" fill="#0D9488">4. Choose</text>
+      <text x="120" y="84" font-family="Nunito,sans-serif" font-size="9" font-weight="700" fill="#0D9488">5. Review</text>
+      <text x="120" y="96" font-family="Nunito,sans-serif" font-size="9" font-weight="700" fill="#0D9488">6. Reflect</text>
+      <!-- Caption -->
+      <rect x="0" y="272" width="800" height="28" fill="rgba(185,28,28,.88)"/>
+      <text x="400" y="291" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12.5" font-weight="700" fill="#fff">A workplace team working together to find solutions to problems</text>
+    </svg>
+  </div>
+  <div class="card">
+    <div class="info-box">💡 Answer each question about yourself. There are no right or wrong answers — write what is true for you!</div>
+    <div id="sentBoxes"></div>
+    <div class="tc mt20"><button class="btn btn-crim" onclick="submitPredict()">Submit ➜</button></div>
+    <div class="fb" id="fb1"></div>
+  </div>
+</section>
+ 
+<!-- S2: READ -->
+<section class="section" id="s2">
+  <div class="act-hdr"><div class="act-num">2</div>
+    <div><div class="act-title">Read the Text</div>
+    <div class="act-sub">Open each section, read carefully, then mark it done.</div></div>
+  </div>
+  <div class="info-box">📖 Click any section to open it. Mark it as read when you finish!</div>
+  <div class="read-prog-label">
+    <span style="color:var(--crim);font-weight:800" id="readProgLbl">📖 0 of 8 sections read</span>
+    <span style="color:var(--muted);font-weight:700" id="readProgPct">0%</span>
+  </div>
+  <div class="read-prog-track"><div class="read-prog-fill" id="readProgFill"></div></div>
+  <div id="readSections"></div>
+  <div class="tc mt20"><button class="btn btn-crim" onclick="finishRead()">✅ Finished Reading</button></div>
+  <div class="fb" id="fb2"></div>
+</section>
+ 
+<!-- S3: QUESTIONS MCQ -->
+<section class="section" id="s3">
+  <div class="act-hdr"><div class="act-num">3</div>
+    <div><div class="act-title">Answer the Questions</div>
+    <div class="act-sub">10 multiple choice questions · 5 points each</div></div>
+  </div>
+  <div class="q-meta">
+    <span id="cqProg">Question 1 of 10</span>
+    <span id="cqScore" style="color:var(--crim);font-weight:900">Score: 0</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="cqBar" style="width:0%"></div></div>
+  <div class="q-card" id="cqCard"></div>
+  <div class="q-nav"><button class="btn btn-crim" id="cqNext" onclick="nextCQ()" style="display:none">Next ➜</button></div>
+  <div id="cqResult" style="display:none"></div>
+</section>
+ 
+<!-- S4: VOCAB MATCH -->
+<section class="section" id="s4">
+  <div class="act-hdr"><div class="act-num">4</div>
+    <div><div class="act-title">Match the Words</div>
+    <div class="act-sub">Click a word, then click its correct definition. 10 pairs · 5 points each.</div></div>
+  </div>
+  <div class="info-box teal">👆 Click a <strong>word</strong> on the left, then click the matching <strong>definition</strong> on the right.</div>
+  <div class="q-meta">
+    <span id="vmProg">0 / 10 matched</span>
+    <span id="vmScore" style="color:var(--crim);font-weight:900">Score: 0</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="vmBar" style="width:0%"></div></div>
+  <div class="v-grid" id="vmLeft"></div>
+  <div id="vmRight"></div>
+  <div class="fb" id="fb4"></div>
+  <div class="tc mt16" id="vm-next" style="display:none"><button class="btn btn-crim" onclick="goTo(5)">Next Activity ➜</button></div>
+</section>
+ 
+<!-- S5: SCENE 1 CHARACTERS + DIALOGUE -->
+<section class="section" id="s5">
+  <div class="act-hdr"><div class="act-num">5</div>
+    <div><div class="act-title">Meet the Characters</div>
+    <div class="act-sub">Ashley, Reese and Cam arrive at work in the morning.</div></div>
+  </div>
+  <div class="info-box">📄 Read the dialogue carefully. You'll need it for the gap fill activity next!</div>
+  <div class="char-strip">
+    <div class="char-card"><div class="char-icon">👩‍💼</div><div class="char-name">Ashley</div><div class="char-role">Office worker</div></div>
+    <div class="char-card"><div class="char-icon">👨‍💼</div><div class="char-name">Reese</div><div class="char-role">Office worker</div></div>
+    <div class="char-card"><div class="char-icon">🧑‍💼</div><div class="char-name">Cam</div><div class="char-role">Office worker</div></div>
+  </div>
+  <div class="card">
+    <div class="scene-label">📍 Scene 1 — Morning at the Office</div>
+    <div class="dl"><span class="dl-name ashley">Ashley:</span><span class="dl-text">Sixty-three emails this morning. It's going to be a <strong>busy day</strong>.</span></div>
+    <div class="dl"><span class="dl-name reese">Reese:</span><span class="dl-text">Morning, Ashley. Morning!</span></div>
+    <div class="dl"><span class="dl-name ashley">Ashley:</span><span class="dl-text">Morning, Reese.</span></div>
+    <div class="dl"><span class="dl-name reese">Reese:</span><span class="dl-text">What a beautiful day. We should have lunch outside. What do you think?</span></div>
+    <div class="dl"><span class="dl-name ashley">Ashley:</span><span class="dl-text">Uh-huh.</span></div>
+    <div class="dl"><span class="dl-name reese">Reese:</span><span class="dl-text">Coffee? Oh, you've already got one. Back soon.</span></div>
+    <div class="scene-marker">— later —</div>
+    <div class="dl"><span class="dl-name ashley">Ashley:</span><span class="dl-text">Can you <strong>answer</strong> that?</span></div>
+    <div class="dl"><span class="dl-name reese">Reese:</span><span class="dl-text">Hello? Good morning. No, this isn't Cam. He isn't here yet. Yes, I know it's past nine o'clock. I'm sure it's very <strong>important</strong>, but I'll ask Cam to call you. I'm very sorry. Yes. Goodbye.</span></div>
+    <div class="dl"><span class="dl-name reese">Reese:</span><span class="dl-text">She wasn't happy. It isn't my <strong>job</strong> to take calls from angry <strong>customers</strong>. I mean, why isn't Cam here yet? If you and I can get here at a normal <strong>time</strong>, then why can't he? Ashley?</span></div>
+    <div class="dl"><span class="dl-name ashley">Ashley:</span><span class="dl-text">Sorry, what?</span></div>
+    <div class="dl"><span class="dl-name reese">Reese:</span><span class="dl-text">It isn't my job, Ashley.</span></div>
+    <div class="dl"><span class="dl-name ashley">Ashley:</span><span class="dl-text">Oh, no. No, no. I sent the <strong>email</strong> to the wrong person. Completely the wrong <strong>person</strong>.</span></div>
+    <div class="dl"><span class="dl-name cam">Cam:</span><span class="dl-text">Hi, guys. Everything OK? It's lovely weather today.</span></div>
+  </div>
+  <div class="tc mt16"><button class="btn btn-crim" onclick="markDoneSimple(5);goTo(6)">Continue to Gap Fill ➜</button></div>
+</section>
+ 
+<!-- S6: GAP FILL 1 -->
+<section class="section" id="s6">
+  <div class="act-hdr"><div class="act-num">6</div>
+    <div><div class="act-title">Fill in the Gaps — Scene 1</div>
+    <div class="act-sub">Complete the morning dialogue. 8 gaps · 5 points each.</div></div>
+  </div>
+  <div class="info-box">👆 Click a <strong>word</strong> from the box → then click a <strong>gap</strong>. Click a filled gap to clear it.</div>
+  <div class="wordbank" id="wb6"></div>
+  <div id="gapScript6"></div>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px">
+    <button class="btn btn-teal" onclick="checkGaps(6,8,gF6,gA6,'fb6','next6','reset6')">Check Answers ✓</button>
+    <button class="btn" style="background:#F3F4F6;color:var(--text)" id="reset6" onclick="resetGaps(6,8,gF6,'wb6')" style="display:none">Try Again 🔄</button>
+  </div>
+  <div class="fb" id="fb6"></div>
+  <div class="tc mt16" id="next6" style="display:none"><button class="btn btn-crim" onclick="goTo(7)">Next Activity ➜</button></div>
+</section>
+ 
+<!-- S7: TRUE/FALSE -->
+<section class="section" id="s7">
+  <div class="act-hdr"><div class="act-num">7</div>
+    <div><div class="act-title">True or False? — Scene 1</div>
+    <div class="act-sub">Are these sentences about the morning scene TRUE or FALSE? 5 points each.</div></div>
+  </div>
+  <div class="q-meta">
+    <span id="tfProg">0 / 6 answered</span>
+    <span id="tfScore" style="color:var(--crim);font-weight:900">Score: 0</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="tfBar" style="width:0%"></div></div>
+  <div id="tfCards"></div>
+  <div class="tc mt20" id="tf-next" style="display:none"><button class="btn btn-crim" onclick="goTo(8)">Next Activity ➜</button></div>
+</section>
+ 
+<!-- S8: REESE'S MONOLOGUE -->
+<section class="section" id="s8">
+  <div class="act-hdr"><div class="act-num">8</div>
+    <div><div class="act-title">Reese's Point of View</div>
+    <div class="act-sub">Reese explains how he feels about the situation at work.</div></div>
+  </div>
+  <div class="info-box">📄 Read Reese's monologue carefully. You will fill in gaps for this text next!</div>
+  <div class="char-strip" style="margin-bottom:14px">
+    <div class="char-card"><div class="char-icon">🎙️</div><div class="char-name">Reese</div><div class="char-role">Speaking directly to camera</div></div>
+  </div>
+  <div class="card">
+    <div class="scene-label">📍 Reese's Monologue</div>
+    <div class="dl" style="margin-bottom:16px"><span class="dl-name reese">Reese:</span><span class="dl-text">Personally, I think it's <strong>important</strong> to arrive at work at a <strong>normal time</strong> every day. In my view, you shouldn't arrive at work later than everyone else. Cam comes in every day at <strong>nine thirty</strong> or even <strong>ten o'clock</strong>.</span></div>
+    <div class="dl" style="margin-bottom:16px"><span class="dl-name reese">Reese:</span><span class="dl-text">Sometimes, I have to take calls from important people who want to speak to him. It makes me <strong>stressed</strong> when I have to explain why he isn't there and I can't help them.</span></div>
+    <div class="dl" style="margin-bottom:16px"><span class="dl-name reese">Reese:</span><span class="dl-text">Recently, Ashley, who's an amazing <strong>colleague</strong>, sent an email to the wrong person because Cam's phone was ringing and she couldn't <strong>concentrate</strong>.</span></div>
+    <div class="dl"><span class="dl-name reese">Reese:</span><span class="dl-text">Cam's really nice, but he never thinks, 'How might this <strong>impact</strong> on other people?'</span></div>
+  </div>
+  <div class="tc mt16"><button class="btn btn-crim" onclick="markDoneSimple(8);goTo(9)">Continue to Gap Fill ➜</button></div>
+</section>
+ 
+<!-- S9: GAP FILL 2 — REESE -->
+<section class="section" id="s9">
+  <div class="act-hdr"><div class="act-num">9</div>
+    <div><div class="act-title">Fill in the Gaps — Reese</div>
+    <div class="act-sub">Complete Reese's monologue. 8 gaps · 5 points each.</div></div>
+  </div>
+  <div class="info-box">👆 Click a <strong>word</strong> from the box → then click a <strong>gap</strong>.</div>
+  <div class="wordbank" id="wb9"></div>
+  <div id="gapScript9"></div>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px">
+    <button class="btn btn-teal" onclick="checkGaps(9,8,gF9,gA9,'fb9','next9','reset9')">Check Answers ✓</button>
+    <button class="btn" style="background:#F3F4F6;color:var(--text)" id="reset9" onclick="resetGaps(9,8,gF9,'wb9')" style="display:none">Try Again 🔄</button>
+  </div>
+  <div class="fb" id="fb9"></div>
+  <div class="tc mt16" id="next9" style="display:none"><button class="btn btn-crim" onclick="goTo(10)">Next Activity ➜</button></div>
+</section>
+ 
+<!-- S10: REESE QUIZ -->
+<section class="section" id="s10">
+  <div class="act-hdr"><div class="act-num">10</div>
+    <div><div class="act-title">Quiz — Reese's View</div>
+    <div class="act-sub">6 multiple choice questions · 5 points each</div></div>
+  </div>
+  <div class="q-meta">
+    <span id="rqProg">Question 1 of 6</span>
+    <span id="rqScore" style="color:var(--crim);font-weight:900">Score: 0</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="rqBar" style="width:0%"></div></div>
+  <div class="q-card" id="rqCard"></div>
+  <div class="q-nav"><button class="btn btn-crim" id="rqNext" onclick="nextRQ()" style="display:none">Next ➜</button></div>
+  <div id="rqResult" style="display:none"></div>
+</section>
+ 
+<!-- S11: ASHLEY'S VIEW + GAP FILL -->
+<section class="section" id="s11">
+  <div class="act-hdr"><div class="act-num">11</div>
+    <div><div class="act-title">Ashley's Point of View</div>
+    <div class="act-sub">Read Ashley's monologue, then fill in the gaps. 8 gaps · 5 points each.</div></div>
+  </div>
+  <div class="info-box">📄 Read Ashley's view — then fill the gaps below.</div>
+  <div class="card">
+    <div class="scene-label">📍 Ashley's Monologue</div>
+    <div class="dl" style="margin-bottom:14px"><span class="dl-name ashley">Ashley:</span><span class="dl-text">So, the other day, I had lots of important emails and I needed some <strong>advice</strong>. Cam wasn't there, but we texted each other and it wasn't a problem. I know that he's got lots of <strong>experience</strong> dealing with <strong>angry</strong> customers! But Cam should tell them that he <strong>doesn't start</strong> work at nine.</span></div>
+    <div class="dl"><span class="dl-name ashley">Ashley:</span><span class="dl-text">Then there's Reese. In my opinion he doesn't have as much <strong>work</strong> as I do. He goes home at <strong>five o'clock</strong> every day, but Cam and I usually work until six, or later. And I think that Reese has a <strong>problem</strong> with Cam. He <strong>complains</strong> about him every morning, and I really don't like it.</span></div>
+  </div>
+  <div class="wordbank" id="wb11"></div>
+  <div id="gapScript11"></div>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px">
+    <button class="btn btn-teal" onclick="checkGaps(11,8,gF11,gA11,'fb11','next11','reset11')">Check Answers ✓</button>
+    <button class="btn" style="background:#F3F4F6;color:var(--text)" id="reset11" onclick="resetGaps(11,8,gF11,'wb11')" style="display:none">Try Again 🔄</button>
+  </div>
+  <div class="fb" id="fb11"></div>
+  <div class="tc mt16" id="next11" style="display:none"><button class="btn btn-crim" onclick="goTo(12)">Next Activity ➜</button></div>
+</section>
+ 
+<!-- S12: ZARA + GAP FILL 4 -->
+<section class="section" id="s12">
+  <div class="act-hdr"><div class="act-num">12</div>
+    <div><div class="act-title">Zara the Manager</div>
+    <div class="act-sub">Zara discusses the problems and tries to find solutions. 8 gaps · 5 points each.</div></div>
+  </div>
+  <div class="info-box">📄 Read Zara's view — then fill the gaps below.</div>
+  <div class="char-strip" style="margin-bottom:14px">
+    <div class="char-card" style="border-top-color:var(--teal)"><div class="char-icon">👩‍💼</div><div class="char-name">Zara</div><div class="char-role">Office Manager</div></div>
+  </div>
+  <div class="card">
+    <div class="scene-label">📍 Zara's Monologue</div>
+    <div class="dl" style="margin-bottom:12px"><span class="dl-name zara">Zara:</span><span class="dl-text">I think there are a number of problems in the office at the moment. I've had an email from a <strong>customer</strong>. She was annoyed because she had a problem that she urgently needed Cam to solve, but Cam wasn't in the office so she didn't get the help she needed.</span></div>
+    <div class="dl" style="margin-bottom:12px"><span class="dl-name zara">Zara:</span><span class="dl-text">I'm aware that Cam has some <strong>personal</strong> issues at home. But we've agreed that he can start between 9:30 and 10 o'clock, and then stay late. Then I spoke to Reese. And then Ashley was <strong>annoyed</strong> because Reese complains a lot about Cam.</span></div>
+    <div class="dl" style="margin-bottom:12px"><span class="dl-name zara">Zara:</span><span class="dl-text">And Ashley's <strong>workload</strong> is another problem. When I spoke to her last month she said she wanted more experience, more <strong>responsibility</strong>. But now, I wonder if she has too much to do.</span></div>
+    <div class="dl" style="margin-bottom:12px"><span class="dl-name zara">Zara:</span><span class="dl-text">So, perhaps Reese thinks he works harder than Cam, or Cam isn't <strong>serious</strong> about his job. It could be that Reese doesn't know about Cam's personal problems.</span></div>
+    <div class="dl"><span class="dl-name zara">Zara:</span><span class="dl-text">I wonder how we can <strong>solve</strong> these problems. I'm going to suggest a <strong>meeting</strong> with all three colleagues together. What do you think?</span></div>
+  </div>
+  <div class="wordbank" id="wb12"></div>
+  <div id="gapScript12"></div>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px">
+    <button class="btn btn-teal" onclick="checkGaps(12,8,gF12,gA12,'fb12','next12','reset12')">Check Answers ✓</button>
+    <button class="btn" style="background:#F3F4F6;color:var(--text)" id="reset12" onclick="resetGaps(12,8,gF12,'wb12')" style="display:none">Try Again 🔄</button>
+  </div>
+  <div class="fb" id="fb12"></div>
+  <div class="tc mt16" id="next12" style="display:none"><button class="btn btn-crim" onclick="goTo(13)">Next Activity ➜</button></div>
+</section>
+ 
+<!-- S13: DISCUSS + QUOTES -->
+<section class="section" id="s13">
+  <div class="act-hdr"><div class="act-num">13</div>
+    <div><div class="act-title">Discussion &amp; Quotes</div>
+    <div class="act-sub">Discuss with your partner, then respond to a quote. Up to 40 points.</div></div>
+  </div>
+  <div class="info-box">🗣️ Write your ideas for each question. Click <strong>Done</strong> when you've discussed it with a partner.</div>
+  <div id="discCards"></div>
+  <div class="mt20" style="border-top:2px solid var(--crim-pale);padding-top:20px;margin-top:10px">
+    <div class="act-hdr" style="margin-bottom:14px"><div class="act-num" style="background:var(--teal)">💬</div>
+      <div><div class="act-title">Famous Quotes on Problem Solving</div>
+      <div class="act-sub">Choose the quote you agree with most and explain why.</div></div>
+    </div>
+    <div id="quoteCards"></div>
+    <div class="card" id="quoteWriteWrap" style="display:none">
+      <div class="write-q" style="font-weight:800;color:var(--crim);margin-bottom:9px">✍️ Why did you choose this quote? How does it relate to your own experience?</div>
+      <textarea class="disc-ta" id="quoteTa" placeholder="I chose this quote because…" oninput="this.nextElementSibling.textContent=this.value.length+' characters'"></textarea>
+      <div style="text-align:right;font-size:.72rem;color:var(--muted);margin-top:4px">0 characters</div>
+      <button class="btn btn-crim mt16" onclick="submitQuote()">✓ Submit My Response</button>
+    </div>
+    <div class="fb" id="fbQuote"></div>
+  </div>
+  <div class="tc mt20" id="certTrigger" style="display:none">
+    <button class="btn btn-teal" onclick="openCert()">🎓 Get My Certificate!</button>
+  </div>
+</section>
+ 
+</main>
+ 
+<footer class="app-footer">
+  Text created by Terry Prosser &nbsp;·&nbsp; App designed by Nazila Motahari &nbsp;·&nbsp; B1 Level · GED 100 Workplace Essentials
+</footer>
+ 
+<!-- CERTIFICATE -->
+<div class="overlay" id="certOverlay">
+  <div class="cert">
+    <span class="cert-icon" id="certIcon">🏆</span>
+    <div class="cert-h">Well Done!</div>
+    <div class="cert-s">Problem Solving · B1 Reading Lab · Complete</div>
+    <div class="cert-pts" id="certPts">0 / 370</div>
+    <div class="cert-msg" id="certMsg"></div>
+    <button class="btn btn-crim" onclick="document.getElementById('certOverlay').classList.remove('open')">Close ✕</button>
+    <button class="btn btn-teal" onclick="printCert()" style="margin-left:10px">🖨️ Print</button>
+  </div>
+</div>
+ 
+<!-- SAVE BAR -->
+<div class="save-bar">
+  <button class="save-btn" onclick="saveProgress()">💾 Save Progress</button>
+  <label class="save-btn" style="cursor:pointer;margin:0">📂 Load Progress
+    <input type="file" accept=".json" id="loadFileInput" onchange="loadProgress(this)" style="display:none">
+  </label>
+  <span class="save-msg" id="saveMsg"></span>
+</div>
+ 
+<!-- PRINT CERT -->
+<div class="cert-print-wrap" style="display:none" id="certPrintWrap">
+  <div class="cert-print-inner">
+    <div class="cert-print-logo">🏆</div>
+    <div class="cert-print-course">GED 100 · Workplace Essentials</div>
+    <div class="cert-print-title">Certificate of Completion</div>
+    <div class="cert-print-sub">Problem Solving — B1 Reading Lab</div>
+    <div class="cert-print-score" id="certPrintScore"></div>
+    <div class="cert-print-msg" id="certPrintMsg"></div>
+    <div class="cert-print-footer">Designed by Nazila Motahari &nbsp;·&nbsp; Text by Terry Prosser &nbsp;·&nbsp; HCT · Abu Dhabi</div>
+  </div>
+</div>
+ 
+<script>
+// ══════════ DATA ══════════
+ 
+const sentHints = [
+  "Think of a time when you had a problem at work, college, or at home. What happened?",
+  "How do you usually feel when you face a difficult problem — stressed, calm, confident? Why?",
+  "Do you prefer to solve problems alone or with other people? Give a reason.",
+  "Do you think good communication helps to solve problems? Can you give an example from your life?",
+  "What do you think the text will be about? Write your prediction."
+];
+ 
+const readData = [
+  {h:"Introduction", icon:"🔍", color:"#B91C1C", bg:"#FEE2E2",
+   p:"Problem solving is a key skill in any workplace. Companies that encourage employees to solve problems effectively often see better teamwork, higher productivity, and a more positive work environment. However, when problems are ignored or handled badly, they can lead to delays, disagreements, and even financial losses. One major factor that affects problem solving is communication. Poor communication can make small issues grow into big problems."},
+  {h:"The Impact of Poor Communication", icon:"📢", color:"#C2410C", bg:"#FFEDD5",
+   p:"A common issue in many workplaces is the lack of clear communication. When employees do not share information openly, misunderstandings happen, and problems take longer to resolve. In a marketing company, a team missed an important deadline because two departments did not communicate clearly. The design team thought the content team had finished, while the content team was waiting for approval from the designers.",
+   quotes:[
+     {spk:"John (project manager)", txt:"Many of our problems happen because people think something is true without checking things properly. People think someone else is handling an issue, but no one actually takes responsibility. If we communicated better, half of these problems wouldn't exist."},
+     {spk:"Sarah (employee)", txt:"Sometimes, we don't speak up because we don't want to bother others. But then small issues become big ones, and fixing them takes much more time."}
+   ]},
+  {h:"Identifying the Problem", icon:"🎯", color:"#D97706", bg:"#FEF3C7",
+   p:"The first step is recognizing that there is a problem. Sometimes, employees ignore small issues until they become serious. For example, in a retail store, workers noticed that the checkout system was slow but did not report it. Later, long queues formed, and customers complained.",
+   quotes:[{spk:"David (retail manager)", txt:"If the team had told me about the system issue earlier, we could have fixed it before customers were affected."}]},
+  {h:"Analyzing the Problem", icon:"🔬", color:"#0369A1", bg:"#E0F2FE",
+   p:"Once you have identified the problem, the next step is to understand why it happened. It's important to collect information and look at different perspectives. In the marketing company example, managers held a meeting to find out why the project was delayed. They realized that unclear roles and lack of updates were the main causes."},
+  {h:"Thinking of Possible Solutions", icon:"💡", color:"#7C3AED", bg:"#EDE9FE",
+   p:"After analyzing the problem, the team should brainstorm solutions. In some cases, there may be several ways to fix an issue. For example, the retail store could upgrade its checkout system, add more staff during busy hours, or train employees to work faster."},
+  {h:"Choosing the Best Solution", icon:"✅", color:"#15803D", bg:"#DCFCE7",
+   p:"Not all solutions are equally effective. The team must think about which one works best. The marketing company decided to hold weekly check-in meetings to improve communication. The retail store chose to upgrade its system and train employees.",
+   quotes:[{spk:"Maria (team leader)", txt:"Thinking about the advantages and disadvantages helps us pick the right solution instead of just going with the easiest one."}]},
+  {h:"Reviewing the Results", icon:"📊", color:"#BE185D", bg:"#FCE7F3",
+   p:"Finally, the team should check if the solution worked. If the problem persists, they may need to try a different approach. The retail store saw fewer customer complaints after upgrading the system, and this proved that the solution was effective."},
+  {h:"Being Positive — Why It Matters", icon:"🌟", color:"#0D9488", bg:"#CCFBF1",
+   p:"A key part of solving workplace problems is focusing on solutions, not blame. When mistakes happen, blaming people only creates fear and stops people from speaking up. Instead, teams that work together to fix issues without judgment build trust and find better answers.",
+   quotes:[
+     {spk:"Tom (project leader)", txt:"When we help instead of blame, people aren't afraid to admit mistakes early, and that saves time for everyone."},
+     {spk:"Anna (HR manager)", txt:"The best workplaces are those where problems are solved quickly and fairly. That's how you keep employees happy and business running smoothly."}
+   ]}
+];
+ 
+const compMCQ = [
+  {q:"What benefits do companies get from effective problem solving?",
+   opts:["Higher salaries and more staff","Better teamwork, higher productivity, and a more positive environment","Fewer meetings and less paperwork","Stricter rules and better organisation"],a:1},
+  {q:"What does poor communication do to small issues, according to the text?",
+   opts:["It makes them easier to solve","It makes them disappear over time","It makes them grow into bigger problems","It makes employees work together faster"],a:2},
+  {q:"What happened in the marketing company because of poor communication?",
+   opts:["A customer cancelled their contract","An employee resigned","A team missed an important deadline","The company lost a major client"],a:2},
+  {q:"According to John, why do many workplace problems happen?",
+   opts:["Managers don't give clear instructions","People assume someone else is handling an issue without checking","Employees don't have enough training","Companies don't have good systems in place"],a:1},
+  {q:"What does Sarah say happens when employees don't speak up about small issues?",
+   opts:["Managers become angry with employees","Customers leave the company","Small issues become big ones and take more time to fix","Employees lose their jobs"],a:2},
+  {q:"What is the FIRST step in the problem-solving process?",
+   opts:["Finding the best solution","Brainstorming ideas","Reviewing the results","Identifying that there is a problem"],a:3},
+  {q:"In the retail store, what happened because the slow checkout system was not reported?",
+   opts:["Staff were given extra training","The manager had to step in immediately","Long queues formed and customers complained","The store had to close early"],a:2},
+  {q:"What should teams do AFTER they have identified a problem?",
+   opts:["Choose the easiest solution immediately","Wait for the manager to decide","Analyse the problem to understand why it happened","Ask customers for their opinions"],a:2},
+  {q:"According to Maria, how should teams choose the best solution?",
+   opts:["By going with whatever the manager suggests","By choosing the quickest option","By thinking about the advantages and disadvantages of each option","By asking customers to vote"],a:2},
+  {q:"What does Tom suggest instead of blaming others for mistakes?",
+   opts:["Writing reports about what went wrong","Firing the person who made the mistake","Holding individual meetings with each employee","Helping each other fix issues without judgment so people can admit mistakes early"],a:3}
+];
+ 
+const vocabData = [
+  {w:"identify", d:"to recognize or name someone or something"},
+  {w:"blame", d:"to say that someone is responsible for a mistake or problem"},
+  {w:"stages", d:"steps in a process that happen one after the other"},
+  {w:"analyze", d:"to study something closely to understand it better"},
+  {w:"effective", d:"working well to achieve a goal or result"},
+  {w:"approach", d:"a way to deal with a situation or problem"},
+  {w:"brainstorm", d:"to think of many ideas quickly for a problem or topic"},
+  {w:"resolve", d:"to find a solution to a problem or disagreement"},
+  {w:"review", d:"to look at or check something again"},
+  {w:"opportunity", d:"a chance to do something good or important"}
+];
+ 
+// GAP FILL 1 — Scene 1
+const gBank6 = ["time","person","important","answer","customers","job","email","busy day"];
+const gSeg6 = [
+  ["Ashley: Sixty-three emails this morning. It's going to be a ",0,"."],
+  ["[later]"],
+  ["Ashley: Can you ",1," that?"],
+  ["Reese: Hello? Good morning. No, this isn't Cam. He isn't here yet. Yes, I know it's past nine o'clock. I'm sure it's very ",2,", but I'll ask Cam to call you. I'm very sorry. Yes. Goodbye."],
+  ["Reese: She wasn't happy. It isn't my ",3," to take calls from angry ",4,". I mean, why isn't Cam here yet? If you and I can get here at a normal ",5,", then why can't he?"],
+  ["Ashley: Oh, no. No, no. I sent the ",6," to the wrong person. Completely the wrong ",7,"."]
+];
+const gA6 = ["busy day","answer","important","job","customers","time","email","person"];
+let gF6 = Array(8).fill(null), gSel6 = null, gScored6 = false;
+ 
+// GAP FILL 2 — Reese
+const gBank9 = ["ten o'clock","nine thirty","colleague","concentrate","stressed","important","normal time","impact"];
+const gSeg9 = [
+  ["Personally, I think it's ",0," to arrive at work at a ",1," every day. In my view, you shouldn't arrive at work later than everyone else. Cam comes in every day at ",2," or even ",3,"."],
+  ["Sometimes, I have to take calls from important people who want to speak to him. It makes me ",4," when I have to explain why he isn't there and I can't help them."],
+  ["Recently, Ashley, who's an amazing ",5,", sent an email to the wrong person because Cam's phone was ringing and she couldn't ",6,"."],
+  ["Cam's really nice, but he never thinks, 'How might this ",7," on other people?'"]
+];
+const gA9 = ["important","normal time","nine thirty","ten o'clock","stressed","colleague","concentrate","impact"];
+let gF9 = Array(8).fill(null), gSel9 = null, gScored9 = false;
+ 
+// GAP FILL 3 — Ashley
+const gBank11 = ["five o'clock","doesn't start","problem","angry","complains","advice","experience","work"];
+const gSeg11 = [
+  ["So, the other day, I had lots of important emails, and I needed some ",0,". Cam wasn't there, but we texted each other and it wasn't a problem. I know that he's got lots of ",1," dealing with ",2," customers! But Cam should tell them that he ",3," work at nine. Then there's Reese."],
+  ["In my opinion he doesn't have as much ",4," as I do. He goes home at ",5," every day, but Cam and I usually work until six, or later. And I think that Reese has a ",6," with Cam. He ",7," about him every morning, and I really don't like it."]
+];
+const gA11 = ["advice","experience","angry","doesn't start","work","five o'clock","problem","complains"];
+let gF11 = Array(8).fill(null), gSel11 = null, gScored11 = false;
+ 
+// GAP FILL 4 — Zara
+const gBank12 = ["customer","annoyed","responsibility","workload","solve","personal","meeting","serious"];
+const gSeg12 = [
+  ["I've had an email from a ",0,". She was annoyed because she had a problem that she urgently needed Cam to solve, but Cam wasn't in the office so she didn't get the help she needed."],
+  ["I'm aware that Cam has some ",1," issues at home. But we've agreed that he can start between 9:30 and 10 o'clock, and then stay late."],
+  ["And then Ashley was ",2," because Reese complains a lot about Cam. And Ashley's ",3," is another problem. When I spoke to her last month she said she wanted more experience, more ",4,". But now, I wonder if she has too much to do."],
+  ["So, perhaps Reese thinks he works harder than Cam, or Cam isn't ",5," about his job. It could be that Reese doesn't know about Cam's personal problems."],
+  ["I wonder how we can ",6," these problems. I'm going to suggest a ",7," with all three colleagues together. What do you think?"]
+];
+const gA12 = ["customer","personal","annoyed","workload","responsibility","serious","solve","meeting"];
+let gF12 = Array(8).fill(null), gSel12 = null, gScored12 = false;
+ 
+// Reese MCQ
+const reeseMCQ = [
+  {q:"What is Reese's opinion about arrival time at work?",
+   opts:["Everyone should arrive before 9:00","It's important to arrive at the normal time","Arriving at 10:00 is acceptable","Arrival time doesn't matter"],a:1},
+  {q:"What time does Cam usually arrive at work?",
+   opts:["Before 9:00","At exactly 9:00","Between 9:30 and 10:00","After 10:00"],a:2},
+  {q:"Why is Reese upset about Cam's lateness?",
+   opts:["It affects other colleagues' work","It makes him look unprofessional","It causes him to be late too","It means Cam misses important meetings"],a:0},
+  {q:"How does Reese feel when he has to explain Cam's absence to callers?",
+   opts:["Angry","Confused","Embarrassed","Stressed"],a:3},
+  {q:"What happened to Ashley because Cam's phone was ringing?",
+   opts:["She complained to the manager","She missed an important call","She made a mistake in an email","She arrived late to work"],a:2},
+  {q:"What does Reese think about Cam as a person?",
+   opts:["He is unfriendly","He is incompetent","He is inconsiderate of others","He is nice but doesn't consider his impact on others"],a:3}
+];
+ 
+// T/F
+const tfData = [
+  {s:"Ashley received a large number of emails in the morning.",a:true},
+  {s:"Reese suggested having lunch indoors.",a:false},
+  {s:"Cam arrived at work on time that morning.",a:false},
+  {s:"Reese was happy to answer the phone call for Cam.",a:false},
+  {s:"Reese was annoyed about answering a call that was meant for Cam.",a:true},
+  {s:"Ashley made a mistake by sending an email to the wrong person.",a:true}
+];
+ 
+// Discussion
+const discQs = [
+  "How do you usually solve problems in your daily life?",
+  "Can you share a time when poor communication caused a problem for you?",
+  "What steps do you think are important when trying to fix an issue at work or school?",
+  "How do you feel about teamwork when it comes to solving problems?",
+  "Have you ever experienced a situation where ignoring a small problem made it worse?",
+  "In your opinion, why is it important to communicate openly with others?",
+  "How do you maintain a positive attitude when facing challenges?",
+  "What strategies do you use to analyse a problem before finding a solution?",
+  "Do you believe that blaming others helps in solving problems? Why or why not?",
+  "How can we encourage people to speak up about issues they notice?"
+];
+ 
+const quotesData = [
+  {quote:"Every problem is a gift — without problems we would not grow.", attr:"Tony Robbins"},
+  {quote:"If you define the problem correctly, you almost have the solution.", attr:"Steve Jobs"},
+  {quote:"Don't dwell on what went wrong. Instead, focus on what to do next. Spend your energy on moving forward and finding the answer.", attr:"Denis Waitley"}
+];
+ 
+// ══════════ STATE ══════════
+let totalScore=0, doneFlags={}, secRead=0;
+let cqIdx=0, cqScore=0, cqScored=false;
+let vmMatched=0, vmScore=0, vmSel=null;
+let tfAnswered=0, tfScore=0;
+let rqIdx=0, rqScore=0, rqScored=false;
+let discDone=0, quoteDone=false;
+ 
+// ══════════ NAV ══════════
+function goTo(n){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('nb'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function markDone(n){if(!doneFlags[n]){doneFlags[n]=true;document.getElementById('nb'+n).classList.add('done');}}
+function markDoneSimple(n){markDone(n);}
+function addPts(n){totalScore+=n;document.getElementById('scoreDisplay').textContent=totalScore;}
+function showFb(id,type,html){const e=document.getElementById(id);e.className='fb '+type+' show';e.innerHTML=html;}
+ 
+// ══════════ ACT 1: PREDICT ══════════
+function buildPredict(){
+  const c=document.getElementById('sentBoxes');
+  sentHints.forEach((h,i)=>{
+    c.innerHTML+=`<div class="s-group">
+      <div class="s-label"><span class="s-num">${i+1}</span>${h}</div>
+      <textarea class="s-input" id="si${i}" placeholder="Write your answer here…" oninput="wcUp(${i})"></textarea>
+      <div class="wc" id="wc${i}">0 words</div></div>`;
+  });
+}
+function wcUp(i){const v=document.getElementById('si'+i).value.trim();const w=v?v.split(/\s+/).length:0;document.getElementById('wc'+i).textContent=w+(w===1?' word':' words');}
+function submitPredict(){
+  let filled=0;for(let i=0;i<5;i++) if(document.getElementById('si'+i).value.trim().length>4) filled++;
+  if(filled<3){showFb('fb1','err','✏️ Please write at least 3 sentences before continuing.');return;}
+  showFb('fb1','ok','🎉 Great responses! You earned <strong>10 points</strong>. Now read the text to check your ideas!');
+  if(!doneFlags[1]){addPts(10);markDone(1);}
+  setTimeout(()=>goTo(2),1800);
+}
+ 
+// ══════════ ACT 2: READ ══════════
+function buildRead(){
+  const c=document.getElementById('readSections');
+  readData.forEach((sec,i)=>{
+    const wc=sec.p.trim().split(/\s+/).length;
+    let qhtml='';
+    if(sec.quotes) sec.quotes.forEach(q=>{
+      qhtml+=`<div class="rq"><div class="rq-mark">"</div><div><div class="rq-speaker">${q.spk}:</div><div class="rq-text">${q.txt}</div></div></div>`;
+    });
+    c.innerHTML+=`<div class="rcard" id="rc${i}">
+      <div class="rcard-accent" style="background:linear-gradient(90deg,${sec.color},${sec.color}88)"></div>
+      <div class="rcard-head" onclick="toggleSec(${i})">
+        <div class="rcard-icon" style="background:${sec.bg}">${sec.icon}</div>
+        <div><div class="rcard-title">${sec.h}</div><div class="rcard-hint">~${wc} words</div></div>
+        <div class="rcard-right"><span class="rdone-badge">✓ Read</span><span class="rcard-arrow">▼</span></div>
+      </div>
+      <div class="rcard-body">
+        <div class="rcard-body-inner"><p>${sec.p}</p>${qhtml}</div>
+        <div class="rcard-footer">
+          <span style="font-size:.72rem;color:var(--muted);font-weight:600">📖 ~${wc} words</span>
+          <button class="mrb" id="mrb${i}" onclick="markSecRead(${i},event)">✓ Mark as Read</button>
+        </div>
+      </div></div>`;
+  });
+}
+function toggleSec(i){document.getElementById('rc'+i).classList.toggle('rc-open');}
+function markSecRead(i,e){
+  e.stopPropagation();
+  const btn=document.getElementById('mrb'+i);if(btn.classList.contains('is-read')) return;
+  btn.classList.add('is-read');btn.textContent='✅ Done!';
+  document.getElementById('rc'+i).classList.add('rc-done');
+  secRead++;
+  const pct=Math.round(secRead/readData.length*100);
+  document.getElementById('readProgLbl').textContent=`📖 ${secRead} of ${readData.length} sections read`;
+  document.getElementById('readProgPct').textContent=pct+'%';
+  document.getElementById('readProgFill').style.width=pct+'%';
+}
+function finishRead(){
+  if(secRead<1){showFb('fb2','err','📖 Please read at least one section before continuing.');return;}
+  showFb('fb2','ok','📚 '+(secRead===readData.length?'🌟 All 8 sections read! Excellent!':
+    `Good work! ${secRead} of 8 sections read. You can return at any time.`));
+  if(!doneFlags[2]) markDone(2);
+  setTimeout(()=>goTo(3),1700);
+}
+ 
+// ══════════ ACT 3: COMPREHENSION MCQ ══════════
+function buildCompMCQ(){renderCQ();}
+function renderCQ(){
+  const q=compMCQ[cqIdx];const L=['a','b','c','d'];
+  document.getElementById('cqCard').innerHTML=`<div class="q-text">Q${cqIdx+1}. ${q.q}</div>
+    ${q.opts.map((o,i)=>`<button class="opt" id="cqo${i}" onclick="pickCQ(${i})">${L[i]}) ${o}</button>`).join('')}`;
+  document.getElementById('cqProg').textContent=`Question ${cqIdx+1} of ${compMCQ.length}`;
+  document.getElementById('cqBar').style.width=(cqIdx/compMCQ.length*100)+'%';
+  document.getElementById('cqNext').style.display='none';
+}
+function pickCQ(i){
+  const correct=compMCQ[cqIdx].a;
+  document.querySelectorAll('#cqCard .opt').forEach(b=>b.disabled=true);
+  if(i===correct){document.getElementById('cqo'+i).classList.add('ok');cqScore+=5;document.getElementById('cqScore').textContent='Score: '+cqScore;}
+  else{document.getElementById('cqo'+i).classList.add('err');document.getElementById('cqo'+correct).classList.add('reveal');}
+  document.getElementById('cqNext').style.display='inline-block';
+  if(cqIdx===compMCQ.length-1) document.getElementById('cqNext').textContent='See Results 🏆';
+}
+function nextCQ(){
+  cqIdx++;
+  if(cqIdx>=compMCQ.length){
+    document.getElementById('cqCard').style.display='none';document.getElementById('cqBar').style.width='100%';
+    const pct=Math.round(cqScore/50*100);
+    document.getElementById('cqResult').innerHTML=`<div class="result-box">
+      <div style="font-size:2.8rem;margin-bottom:10px">${pct>=80?'🏆':pct>=60?'🎯':'💪'}</div>
+      <div style="font-size:1.7rem;font-weight:900;color:var(--crim);margin-bottom:8px">${cqScore} / 50 pts</div>
+      <div style="font-size:1rem;font-weight:800;color:var(--teal);margin-bottom:14px">${pct}%</div>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">${cqScore/5} out of 10 correct.</p>
+      <button class="btn btn-crim" onclick="goTo(4)">Next Activity ➜</button></div>`;
+    document.getElementById('cqResult').style.display='block';
+    if(!cqScored){addPts(cqScore);cqScored=true;markDone(3);}
+    if(pct>=80) confetti();
+  } else renderCQ();
+}
+ 
+// ══════════ ACT 4: VOCAB MATCH ══════════
+function buildVocab(){
+  // Shuffle defs display
+  const shuffled=[...vocabData].map((x,i)=>({...x,origIdx:i})).sort(()=>Math.random()-.5);
+  const lc=document.getElementById('vmLeft');
+  const rc=document.getElementById('vmRight');
+  // Words (left column)
+  vocabData.forEach((item,i)=>{
+    const btn=document.createElement('button');
+    btn.className='vword';btn.textContent=item.w;btn.dataset.widx=i;btn.id='vw'+i;
+    btn.onclick=function(){selWord(i);};
+    lc.appendChild(btn);
+  });
+  // Defs (shuffled, right)
+  shuffled.forEach((item,i)=>{
+    const btn=document.createElement('button');
+    btn.className='vdef';btn.textContent=item.d;btn.dataset.widx=item.origIdx;btn.dataset.disp=i;btn.id='vd'+i;
+    btn.onclick=function(){selDef(item.origIdx,i);};
+    rc.appendChild(btn);
+  });
+}
+function selWord(widx){
+  if(document.getElementById('vw'+widx).classList.contains('matched')) return;
+  document.querySelectorAll('.vword').forEach(b=>b.classList.remove('vsel'));
+  document.getElementById('vw'+widx).classList.add('vsel');
+  vmSel={type:'word',idx:widx};
+}
+function selDef(widx,disp){
+  if(document.getElementById('vd'+disp).classList.contains('matched')) return;
+  if(vmSel && vmSel.type==='word'){
+    if(vmSel.idx===widx){
+      // Correct!
+      document.getElementById('vw'+widx).classList.remove('vsel');document.getElementById('vw'+widx).classList.add('matched');
+      document.getElementById('vd'+disp).classList.remove('vsel');document.getElementById('vd'+disp).classList.add('matched');
+      vmMatched++;vmScore+=5;
+      document.getElementById('vmProg').textContent=vmMatched+' / 10 matched';
+      document.getElementById('vmScore').textContent='Score: '+vmScore;
+      document.getElementById('vmBar').style.width=(vmMatched/10*100)+'%';
+      vmSel=null;
+      if(vmMatched===10){showFb('fb4','ok','🎉 All 10 matched! You earned <strong>'+vmScore+' points</strong>!');addPts(vmScore);markDone(4);document.getElementById('vm-next').style.display='block';confetti();}
+    } else {
+      // Wrong
+      document.getElementById('vd'+disp).classList.add('vsel');
+      setTimeout(()=>{document.querySelectorAll('.vword,.vdef').forEach(b=>b.classList.remove('vsel'));vmSel=null;},900);
+    }
+  }
+}
+ 
+// ══════════ GENERIC GAP FILL ══════════
+function buildGapFill(n, bank, segs){
+  const bc=document.getElementById('wb'+n);
+  bank.forEach((w,i)=>{bc.innerHTML+=`<button class="bchip" id="bc${n}-${i}" onclick="selChip(${n},${i})" data-w="${w}">${w}</button>`;});
+  const sc=document.getElementById('gapScript'+n);
+  segs.forEach(para=>{
+    let html='<div class="script-para">';
+    para.forEach(seg=>{
+      if(typeof seg==='string'){
+        if(seg==='[later]') html+='<div class="scene-marker" style="display:inline-block;font-size:.75rem;color:var(--muted);font-style:italic">— later —</div>';
+        else html+=seg;
+      } else {
+        html+=`<span class="igap" id="jg${n}-${seg}" onclick="fillGap(${n},${seg})"><span class="gap-num">${seg+1}</span></span>`;
+      }
+    });
+    html+='</div>';sc.innerHTML+=html;
+  });
+}
+function selChip(n,i){
+  const chip=document.getElementById('bc'+n+'-'+i);if(chip.classList.contains('used')) return;
+  document.querySelectorAll(`[id^="bc${n}-"]`).forEach(c=>c.classList.remove('bsel'));
+  window['gSel'+n]=i;chip.classList.add('bsel');
+}
+function fillGap(n,gi){
+  const sel=window['gSel'+n];const fills=window['gF'+n];
+  if(sel===null){
+    if(fills[gi]!==null){document.getElementById('bc'+n+'-'+fills[gi]).classList.remove('used');const g=document.getElementById('jg'+n+'-'+gi);g.innerHTML=`<span class="gap-num">${gi+1}</span>`;g.classList.remove('gfilled');fills[gi]=null;}
+    return;
+  }
+  if(fills[gi]!==null) document.getElementById('bc'+n+'-'+fills[gi]).classList.remove('used');
+  const chip=document.getElementById('bc'+n+'-'+sel);const word=chip.getAttribute('data-w');
+  const g=document.getElementById('jg'+n+'-'+gi);
+  g.innerHTML=`<span class="gap-num">${gi+1}</span>${word}`;g.classList.add('gfilled');
+  chip.classList.remove('bsel');chip.classList.add('used');
+  fills[gi]=sel;window['gSel'+n]=null;
+}
+function checkGaps(n,total,fills,answers,fbId,nextId,resetId){
+  const bank=window['gBank'+n];
+  let correct=0;
+  for(let i=0;i<total;i++){
+    const g=document.getElementById('jg'+n+'-'+i);g.classList.remove('gfilled','gcorrect','gwrong');
+    const fi=fills[i];const filled=fi!==null?bank[fi].toLowerCase().trim():'';
+    if(filled===answers[i].toLowerCase()){g.classList.add('gcorrect');correct++;}else g.classList.add('gwrong');
+  }
+  const pts=correct*5;
+  const scored=window['gScored'+n];
+  if(correct===total){showFb(fbId,'ok',`🎉 Perfect! All ${total} correct! You earned <strong>${pts} pts</strong>!`);if(!scored){addPts(pts);window['gScored'+n]=true;markDone(n);}document.getElementById(nextId).style.display='block';confetti();}
+  else{showFb(fbId,'err',`📝 ${correct}/${total} correct. Check the red gaps.${!scored?` <strong>${pts} pts</strong> awarded for this attempt.`:''}`);if(!scored){addPts(pts);window['gScored'+n]=true;}document.getElementById(resetId).style.display='inline-block';if(correct>=total-2)document.getElementById(nextId).style.display='block';}
+}
+function resetGaps(n,total,fills,bankId){
+  for(let i=0;i<total;i++){fills[i]=null;const g=document.getElementById('jg'+n+'-'+i);g.innerHTML=`<span class="gap-num">${i+1}</span>`;g.className='igap';}
+  document.querySelectorAll(`[id^="bc${n}-"]`).forEach(c=>c.classList.remove('used','bsel'));
+  window['gSel'+n]=null;document.getElementById('fb'+n).className='fb';document.getElementById('reset'+n).style.display='none';
+}
+ 
+// ══════════ ACT 7: TRUE/FALSE ══════════
+function buildTF(){
+  const c=document.getElementById('tfCards');
+  tfData.forEach((item,i)=>{
+    c.innerHTML+=`<div class="tf-card" id="tfc${i}">
+      <div class="tf-stmt"><div class="tf-n">${i+1}</div><span>${item.s}</span></div>
+      <div class="tf-btns">
+        <button class="tf-btn tf-true" id="tft${i}-t" onclick="answerTF(${i},true)">✓ True</button>
+        <button class="tf-btn tf-false" id="tft${i}-f" onclick="answerTF(${i},false)">✗ False</button>
+      </div>
+      <div class="tf-res" id="tfr${i}"></div></div>`;
+  });
+}
+function answerTF(i,chosen){
+  const correct=tfData[i].a;
+  document.getElementById('tft'+i+'-t').disabled=true;document.getElementById('tft'+i+'-f').disabled=true;
+  const res=document.getElementById('tfr'+i);
+  if(chosen===correct){document.getElementById('tfc'+i).classList.add('tf-correct');res.className='tf-res show';res.style.color='var(--green)';res.textContent='✅ Correct! +5 pts';addPts(5);tfScore+=5;}
+  else{document.getElementById('tfc'+i).classList.add('tf-wrong');res.className='tf-res show';res.style.color='var(--crim)';res.textContent='❌ The answer is '+(correct?'TRUE':'FALSE')+'.';}
+  tfAnswered++;
+  document.getElementById('tfProg').textContent=`${tfAnswered} / 6 answered`;
+  document.getElementById('tfScore').textContent='Score: '+tfScore;
+  document.getElementById('tfBar').style.width=(tfAnswered/6*100)+'%';
+  if(tfAnswered===6){markDone(7);document.getElementById('tf-next').style.display='block';if(tfScore>=24)confetti();}
+}
+ 
+// ══════════ ACT 10: REESE QUIZ ══════════
+function buildReeseMCQ(){renderRQ();}
+function renderRQ(){
+  const q=reeseMCQ[rqIdx];const L=['a','b','c','d'];
+  document.getElementById('rqCard').innerHTML=`<div class="q-text">Q${rqIdx+1}. ${q.q}</div>
+    ${q.opts.map((o,i)=>`<button class="opt" id="rqo${i}" onclick="pickRQ(${i})">${L[i]}) ${o}</button>`).join('')}`;
+  document.getElementById('rqProg').textContent=`Question ${rqIdx+1} of ${reeseMCQ.length}`;
+  document.getElementById('rqBar').style.width=(rqIdx/reeseMCQ.length*100)+'%';
+  document.getElementById('rqNext').style.display='none';
+}
+function pickRQ(i){
+  const correct=reeseMCQ[rqIdx].a;
+  document.querySelectorAll('#rqCard .opt').forEach(b=>b.disabled=true);
+  if(i===correct){document.getElementById('rqo'+i).classList.add('ok');rqScore+=5;document.getElementById('rqScore').textContent='Score: '+rqScore;}
+  else{document.getElementById('rqo'+i).classList.add('err');document.getElementById('rqo'+correct).classList.add('reveal');}
+  document.getElementById('rqNext').style.display='inline-block';
+  if(rqIdx===reeseMCQ.length-1) document.getElementById('rqNext').textContent='See Results 🏆';
+}
+function nextRQ(){
+  rqIdx++;
+  if(rqIdx>=reeseMCQ.length){
+    document.getElementById('rqCard').style.display='none';document.getElementById('rqBar').style.width='100%';
+    const pct=Math.round(rqScore/30*100);
+    document.getElementById('rqResult').innerHTML=`<div class="result-box">
+      <div style="font-size:2.8rem;margin-bottom:10px">${pct>=80?'🏆':pct>=60?'🎯':'💪'}</div>
+      <div style="font-size:1.7rem;font-weight:900;color:var(--crim);margin-bottom:8px">${rqScore} / 30 pts</div>
+      <div style="font-size:1rem;font-weight:800;color:var(--teal);margin-bottom:14px">${pct}%</div>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:20px">${rqScore/5} out of 6 correct.</p>
+      <button class="btn btn-crim" onclick="goTo(11)">Next Activity ➜</button></div>`;
+    document.getElementById('rqResult').style.display='block';
+    if(!rqScored){addPts(rqScore);rqScored=true;markDone(10);}
+    if(pct>=80) confetti();
+  } else renderRQ();
+}
+ 
+// ══════════ ACT 13: DISCUSS & QUOTES ══════════
+function buildDisc(){
+  const c=document.getElementById('discCards');
+  discQs.forEach((q,i)=>{
+    c.innerHTML+=`<div class="disc-card" id="dc${i}">
+      <div class="disc-q"><div class="disc-n">${i+1}</div><span>${q}</span></div>
+      <textarea class="disc-ta" id="dt${i}" placeholder="Write your answer here…" oninput="dcc(${i})"></textarea>
+      <div class="disc-foot"><span class="disc-cc" id="dcc${i}">0 / 150 characters</span>
+      <button class="disc-done-btn" id="db${i}" onclick="markDiscDone(${i})">✓ Done</button></div></div>`;
+  });
+}
+function dcc(i){const v=document.getElementById('dt'+i).value;document.getElementById('dcc'+i).textContent=v.length+' / 150 characters';}
+function markDiscDone(i){
+  const btn=document.getElementById('db'+i);if(btn.classList.contains('is-done')) return;
+  btn.classList.add('is-done');btn.textContent='✅ Done!';document.getElementById('dc'+i).classList.add('disc-done');
+  discDone++;addPts(3);
+  if(discDone===discQs.length) document.getElementById('quoteWriteWrap').style.display='block';
+}
+ 
+function buildQuotes(){
+  const c=document.getElementById('quoteCards');
+  quotesData.forEach((q,i)=>{
+    c.innerHTML+=`<div class="quote-card" id="qc${i}" onclick="selQuote(${i})">
+      <div class="q-body">"${q.quote}"</div>
+      <div class="q-attr">— ${q.attr}</div></div>`;
+  });
+}
+let selQIdx=null;
+function selQuote(i){
+  if(document.getElementById('qc'+i).classList.contains('qlocked')) return;
+  document.querySelectorAll('.quote-card').forEach(c=>c.classList.remove('qsel'));
+  document.getElementById('qc'+i).classList.add('qsel');
+  selQIdx=i;
+  document.getElementById('quoteWriteWrap').style.display='block';
+  document.getElementById('quoteTa').placeholder='I chose the quote by '+quotesData[i].attr+' because…';
+}
+function submitQuote(){
+  if(selQIdx===null){showFb('fbQuote','err','⚠️ Please select a quote first!');return;}
+  const v=document.getElementById('quoteTa').value.trim();
+  if(v.length<15){showFb('fbQuote','err','✏️ Please write a little more to explain your choice.');return;}
+  document.querySelectorAll('.quote-card').forEach(c=>c.classList.add('qlocked'));
+  showFb('fbQuote','ok','✅ Great response! You earned <strong>10 points</strong>!');
+  if(!quoteDone){addPts(10);quoteDone=true;markDone(13);}
+  document.getElementById('certTrigger').style.display='block';
+}
+ 
+// ══════════ CERTIFICATE ══════════
+function openCert(){
+  const pct=Math.round(totalScore/370*100);
+  let icon='🏆',msg='';
+  if(pct>=90){icon='🥇';msg='Outstanding! You have an excellent understanding of problem solving and communication strategies. Amazing work!';}
+  else if(pct>=80){icon='🏆';msg='Excellent! You showed strong reading, vocabulary, and comprehension skills. Well done!';}
+  else if(pct>=70){icon='🎯';msg='Good work! You showed solid understanding. Review the activities to improve further.';}
+  else{icon='💪';msg='Good effort! Review the text and activities again — remember, every problem is a learning opportunity!';}
+  document.getElementById('certIcon').textContent=icon;
+  document.getElementById('certPts').textContent=totalScore+' / 370 pts · '+pct+'%';
+  document.getElementById('certMsg').textContent=msg;
+  document.getElementById('certOverlay').classList.add('open');
+  confetti();
+}
+function printCert(){
+  const pct=Math.round(totalScore/370*100);
+  const msg=pct>=90?'Outstanding performance in problem solving and workplace communication.':pct>=80?'Excellent reading, vocabulary, and comprehension skills demonstrated.':pct>=70?'Solid understanding of problem solving strategies shown.':'Good effort — keep practising your problem solving skills!';
+  document.getElementById('certPrintScore').textContent=totalScore+' / 370 pts · '+pct+'%';
+  document.getElementById('certPrintMsg').textContent=msg;
+  document.getElementById('certPrintWrap').style.display='block';
+  window.print();
+  setTimeout(()=>{document.getElementById('certPrintWrap').style.display='none';},1000);
+}
+ 
+// ══════════ SAVE / LOAD ══════════
+function saveProgress(){
+  const data={version:1,appName:"Problem Solving — B1 Lab",savedAt:new Date().toLocaleString(),totalScore,doneFlags,secRead,cqIdx,cqScore,cqScored,vmMatched,vmScore,gScored6:window.gScored6,gScored9:window.gScored9,gScored11:window.gScored11,gScored12:window.gScored12,tfAnswered,tfScore,rqIdx,rqScore,rqScored,discDone,quoteDone};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='problem-solving-progress.json';a.click();URL.revokeObjectURL(url);
+  showSaveMsg('✅ Saved! Keep your file safe.');
+}
+function loadProgress(input){
+  const file=input.files[0];if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const d=JSON.parse(e.target.result);
+      if(!d.appName||!d.appName.includes('Problem Solving')){showSaveMsg('❌ Wrong file — use a Problem Solving save file.');return;}
+      totalScore=d.totalScore||0;document.getElementById('scoreDisplay').textContent=totalScore;
+      doneFlags=d.doneFlags||{};Object.keys(doneFlags).forEach(n=>{if(doneFlags[n])document.getElementById('nb'+n)?.classList.add('done');});
+      secRead=d.secRead||0;cqIdx=d.cqIdx||0;cqScore=d.cqScore||0;cqScored=d.cqScored||false;
+      if(cqScored)renderCQ();
+      vmMatched=d.vmMatched||0;vmScore=d.vmScore||0;if(vmMatched>0){document.getElementById('vmProg').textContent=vmMatched+' / 10 matched';document.getElementById('vmScore').textContent='Score: '+vmScore;}
+      window.gScored6=d.gScored6||false;window.gScored9=d.gScored9||false;window.gScored11=d.gScored11||false;window.gScored12=d.gScored12||false;
+      tfAnswered=d.tfAnswered||0;tfScore=d.tfScore||0;if(tfAnswered>0){document.getElementById('tfProg').textContent=`${tfAnswered} / 6 answered`;document.getElementById('tfScore').textContent='Score: '+tfScore;document.getElementById('tfBar').style.width=(tfAnswered/6*100)+'%';}
+      rqIdx=d.rqIdx||0;rqScore=d.rqScore||0;rqScored=d.rqScored||false;if(rqScored)renderRQ();
+      discDone=d.discDone||0;quoteDone=d.quoteDone||false;
+      showSaveMsg('📂 Progress loaded! Carry on from where you stopped.');
+    }catch(err){showSaveMsg('❌ Could not read file. Please try again.');}
+  };
+  reader.readAsText(file);input.value='';
+}
+function showSaveMsg(msg){const e=document.getElementById('saveMsg');e.textContent=msg;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),4000);}
+ 
+// ══════════ CONFETTI ══════════
+function confetti(){
+  const cols=['#B91C1C','#0D9488','#F59E0B','#7C3AED','#15803D','#3B82F6'];
+  for(let i=0;i<55;i++){
+    const el=document.createElement('div');el.className='cp';
+    el.style.cssText=`left:${Math.random()*100}vw;width:${Math.random()*9+5}px;height:${Math.random()*9+5}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${Math.random()*2+1.4}s;animation-delay:${Math.random()*.4}s`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),3200);
+  }
+}
+ 
+// ══════════ INIT ══════════
+// Wire up gap fill state to window scope
+window.gSel6=null; window.gScored6=false;
+window.gSel9=null; window.gScored9=false;
+window.gSel11=null; window.gScored11=false;
+window.gSel12=null; window.gScored12=false;
+window.gBank6=gBank6; window.gBank9=gBank9; window.gBank11=gBank11; window.gBank12=gBank12;
+ 
+buildPredict();
+buildRead();
+buildCompMCQ();
+buildVocab();
+buildGapFill(6, gBank6, gSeg6);
+buildTF();
+buildGapFill(9, gBank9, gSeg9);
+buildReeseMCQ();
+buildGapFill(11, gBank11, gSeg11);
+buildGapFill(12, gBank12, gSeg12);
+buildDisc();
+buildQuotes();
+</script>
+</body>
+</html>
